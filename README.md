@@ -111,6 +111,7 @@ Errors use `{"error": {"code", "message", "request_id"}}`. Match the stable `cod
 | 404 | `not_found` | Check the ID; only your own checks and jobs can be read. |
 | 409 | `insufficient_balance` / `max_cost_exceeded` | Top up, or raise `max_cost`. |
 | 409 | `product_not_supported` | Read the catalog: off sale, or not for this input. |
+| 410 | `task_expired` | The job is too old to read. Keep your own copy of each result file. |
 | 429 | `rate_limited` | At most 5 single checks run at once per account; wait and retry. |
 | 500 | `internal_error` | Retry later; send `request_id` to support if it persists. |
 | 503 | `unavailable` / `dependency_unavailable` | Temporarily unavailable; nothing was charged. |
@@ -145,4 +146,4 @@ A result is an account signal at the time of checking; it does not establish ide
 
 ---
 
-*Last reviewed: 2026-12-14 · Maintained by NumDetect.*
+*Last reviewed: 2026-12-29 · Maintained by NumDetect.*

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: NumDetect Viber Account Checker API
-  version: '2026-12-14'
+  version: '2026-12-29'
   contact:
     url: https://numdetect.com/docs/
   description: Official NumDetect contract for viber.
@@ -123,6 +123,12 @@ paths:
         '401': *id001
         '404':
           description: not_found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '410':
+          description: task_expired, the job is too old to read
           content:
             application/json:
               schema:
